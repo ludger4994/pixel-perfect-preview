@@ -22,6 +22,7 @@ export type Database = {
           id: string
           service_type: string
         }
+        ComputedFields: never
         Insert: {
           blocked_date: string
           booking_id?: string | null
@@ -49,20 +50,21 @@ export type Database = {
       booking_inquiries: {
         Row: {
           created_at: string
-          event_style: Json
-          fields: Json
+          event_style: NonNullable<Json>
+          fields: NonNullable<Json>
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          event_style?: Json
-          fields: Json
+          event_style?: NonNullable<Json>
+          fields: NonNullable<Json>
           id: string
         }
         Update: {
           created_at?: string
-          event_style?: Json
-          fields?: Json
+          event_style?: NonNullable<Json>
+          fields?: NonNullable<Json>
           id?: string
         }
         Relationships: []
@@ -73,6 +75,7 @@ export type Database = {
           request_count: number
           window_start: string
         }
+        ComputedFields: never
         Insert: {
           ip_hash: string
           request_count?: number
@@ -93,7 +96,7 @@ export type Database = {
           created_at: string
           email: string
           event_date: string
-          event_style: Json
+          event_style: NonNullable<Json>
           event_type: string
           first_name: string
           guest_count: string | null
@@ -111,6 +114,7 @@ export type Database = {
           updated_at: string
           venue: string | null
         }
+        ComputedFields: never
         Insert: {
           add_ons?: Json | null
           add_ons_total?: number
@@ -118,7 +122,7 @@ export type Database = {
           created_at?: string
           email: string
           event_date: string
-          event_style?: Json
+          event_style?: NonNullable<Json>
           event_type: string
           first_name: string
           guest_count?: string | null
@@ -143,7 +147,7 @@ export type Database = {
           created_at?: string
           email?: string
           event_date?: string
-          event_style?: Json
+          event_style?: NonNullable<Json>
           event_type?: string
           first_name?: string
           guest_count?: string | null
@@ -176,6 +180,7 @@ export type Database = {
           premium_level: string | null
           short_description: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean | null
           booth_name: string
@@ -214,6 +219,7 @@ export type Database = {
           sms_from_number: string | null
           support_phone: string | null
         }
+        ComputedFields: never
         Insert: {
           booking_link?: string | null
           business_name?: string | null
@@ -252,6 +258,7 @@ export type Database = {
           size: string | null
           style: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean | null
           addon_price?: number | null
@@ -308,6 +315,7 @@ export type Database = {
           venue_contact_name: string | null
           venue_name: string
         }
+        ComputedFields: never
         Insert: {
           agree_accurate?: boolean
           agree_safety?: boolean
@@ -373,6 +381,7 @@ export type Database = {
           id: string
           question: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean | null
           answer: string
@@ -411,6 +420,7 @@ export type Database = {
           source: string | null
           vibe_preference: string | null
         }
+        ComputedFields: never
         Insert: {
           backdrop_interest?: boolean | null
           created_at?: string | null
@@ -462,6 +472,7 @@ export type Database = {
           package_name: string
           price: number
         }
+        ComputedFields: never
         Insert: {
           active?: boolean | null
           booth_id?: string | null
@@ -500,6 +511,7 @@ export type Database = {
           template_body: string
           template_name: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean | null
           created_at?: string | null
@@ -522,6 +534,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]

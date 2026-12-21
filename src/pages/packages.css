@@ -15,8 +15,8 @@
 .package-service { background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: 8px; box-shadow: var(--packages-shadow); overflow: hidden; display: flex; flex-direction: column; transition: border-color .2s, box-shadow .2s, transform .2s; }
 .package-service:hover { transform: translateY(-2px); box-shadow: var(--packages-hover-shadow); }
 .package-service.is-selected { border-color: hsl(var(--primary)); box-shadow: 0 0 0 1px hsl(var(--primary)),var(--packages-shadow); }
-.package-photo { position: relative; background: hsl(var(--background)); border-bottom: 1px solid hsl(var(--border)); aspect-ratio: 16/10; }
-.package-photo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.package-photo { position: relative; flex-shrink: 0; overflow: hidden; background: hsl(var(--background)); border-bottom: 1px solid hsl(var(--border)); aspect-ratio: 16/10; }
+.package-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
 .package-signature { grid-column: 1 / -1; flex-direction: row; }
 .package-signature .package-photo { width: 46%; flex-shrink: 0; aspect-ratio: auto; min-height: 300px; border-bottom: none; border-right: 1px solid hsl(var(--border)); }
 .package-signature .package-photo img { position: absolute; inset: 0; }
@@ -97,9 +97,10 @@
 .package-category-heading h2 { font-size:26px; line-height:1.2; }
 .package-category-heading p { font-size:13px; margin-top:6px; }
 .package-service-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
-.package-signature { grid-column:span 2; flex-direction:column; }
-.package-signature .package-photo { width:100%; aspect-ratio:16/7; min-height:0; border-right:none; border-bottom:1px solid hsl(var(--border)); }
-.package-signature .package-photo img { position:static; }
+.package-signature { grid-column:auto; flex-direction:column; border-color:hsl(var(--primary)); box-shadow:0 0 0 1px hsl(var(--primary) / .35),var(--packages-shadow); }
+.package-signature .package-photo { width:100%; aspect-ratio:4/3; min-height:0; border-right:none; border-bottom:1px solid hsl(var(--border)); }
+.package-signature .package-photo img { position:absolute; }
+.package-signature-badge { background:hsl(var(--primary)); border-color:hsl(var(--primary)); }
 .package-photo { aspect-ratio:4/3; }
 .package-service-body { padding:22px 22px 24px; }
 .package-service h3 { font-size:23px; line-height:1.2; }
@@ -124,4 +125,4 @@
 .package-selection-summary p { font-size:12px; }
 .pbl-packages .package-continue { min-height:52px; padding:14px 28px; font-size:14px; }
 @media(max-width:1000px) { .package-service-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }.pbl-packages .booking-desktop-nav { display:none; }.pbl-packages .booking-menu-button { display:inline-flex; } }
-@media(max-width:640px) { .packages-main { padding:0 18px; }.package-intro { padding:56px 24px 24px; }.package-intro h1 { font-size:38px; }.package-intro .booking-intro-note { font-size:11px; gap:10px; }.package-intro .booking-intro-note > span { width:20px; flex-shrink:0; }.package-category { padding-top:40px; }.package-service-grid { grid-template-columns:1fr; }.package-signature { grid-column:auto; }.package-signature .package-photo { aspect-ratio:16/7; }.package-selection-inner { padding:14px 18px calc(14px + env(safe-area-inset-bottom)); }.package-selection-summary { width:100%; }.pbl-packages .booking-header-inner { padding:0 18px; }.pbl-packages .booking-nav-actions .booking-primary { padding:10px 14px; font-size:11px; }.package-backdrop-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }.pbl-packages .booking-assistance { padding:56px 0 120px; } }
+@media(max-width:640px) { .packages-main { padding:0 18px; }.package-intro { padding:56px 24px 24px; }.package-intro h1 { font-size:38px; }.package-intro .booking-intro-note { font-size:11px; gap:10px; }.package-intro .booking-intro-note > span { width:20px; flex-shrink:0; }.package-category { padding-top:40px; }.package-service-grid { grid-template-columns:1fr; }.package-signature { grid-column:auto; }.package-signature .package-photo { aspect-ratio:4/3; }.package-selection-inner { padding:14px 18px calc(14px + env(safe-area-inset-bottom)); }.package-selection-summary { width:100%; }.pbl-packages .booking-header-inner { padding:0 18px; }.pbl-packages .booking-nav-actions .booking-primary { padding:10px 14px; font-size:11px; }.package-backdrop-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }.pbl-packages .booking-assistance { padding:56px 0 120px; } }

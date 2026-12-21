@@ -23,7 +23,11 @@
 .reference-menu-panel small { display:block; font-family:var(--font-body); color:hsl(var(--reference-gold)); font-size:10px; text-transform:uppercase; margin-bottom:4px; }
 .reference-menu-number { font-size:28px; font-style:italic; color:hsl(var(--reference-gold)); }
 .reference-home-hero { position:relative; min-height:680px; height:calc(100svh - 70px); margin-top:-88px; text-align:center; display:flex; align-items:center; justify-content:center; overflow:hidden; }
-.reference-hero-photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.reference-hero-backgrounds { position:absolute; inset:0; }
+.reference-hero-photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 1.2s ease-out; }
+.reference-hero-photo.is-active { opacity:1; }
+.reference-site .reference-hero-pause { position:absolute; bottom:24px; right:24px; width:44px; height:44px; border-radius:50%; background:hsl(var(--reference-white) / .6); color:hsl(var(--reference-ink)); border:1px solid hsl(var(--reference-border)); }
+@media(prefers-reduced-motion:reduce) { .reference-hero-photo { transition:none; } }
 .reference-hero-veil { position:absolute; inset:0; background:hsl(var(--reference-background) / .86); }
 .reference-home-lockup { position:relative; padding:130px 24px 100px; max-width:1100px; width:100%; }
 .reference-home-lockup h1 { display:flex; flex-direction:column; align-items:center; color:hsl(var(--reference-ink)); }

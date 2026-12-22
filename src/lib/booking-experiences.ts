@@ -1,5 +1,5 @@
 import selfieAsset from '@/assets/booking/selfie-experience.jpeg.asset.json';
-import keychainAsset from '@/assets/booking/keychain-experience.jpeg.asset.json';
+import keychainAsset from '@/assets/booking/keychain-station-wide.png.asset.json';
 import retroAsset from '@/assets/booking/retro-phone-booth-wide.png.asset.json';
 import audioAsset from '@/assets/booking/audio-guestbook-wide.png.asset.json';
 import telephoneVideoAsset from '@/assets/booking/video-guestbook-wide.png.asset.json';

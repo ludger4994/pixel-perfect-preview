@@ -43,7 +43,7 @@
 .package-tile.package-signature { width: 100%; margin-bottom: 10px; border: 1px solid hsl(var(--primary)); border-radius: 16px; overflow: hidden; background: hsl(var(--card)); box-shadow: var(--packages-shadow); }
 .pbl-packages .package-signature-open { display: grid; grid-template-columns: 1.1fr 1fr; align-items: stretch; text-align: left; border-radius: 16px; }
 .package-signature .package-tile-photo { aspect-ratio: auto; height: 340px; border: 0; border-right: 1px solid hsl(var(--border)); border-radius: 0; box-shadow: none; background: hsl(var(--background)); }
-.package-signature .package-tile-photo img,.package-signature .package-tile-open:hover .package-tile-photo img { object-fit: contain; transform: none; }
+.package-signature .package-tile-photo img,.package-signature .package-tile-open:hover .package-tile-photo img { object-fit: cover; object-position: center; transform: none; }
 .package-signature-info { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 24px; }
 .package-signature-label { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; border-bottom: 1px solid hsl(var(--primary)); padding-bottom: 10px; }
 .package-signature .package-tile-name { font-size: clamp(26px,2.4vw,30px); line-height: 1.15; text-align: left; padding: 0; margin-top: 14px; }

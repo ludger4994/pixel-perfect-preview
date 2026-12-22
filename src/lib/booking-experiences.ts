@@ -1,8 +1,8 @@
 import selfieAsset from '@/assets/booking/selfie-experience.jpeg.asset.json';
 import keychainAsset from '@/assets/booking/keychain-experience.jpeg.asset.json';
 import retroAsset from '@/assets/booking/retro-phone-booth-wide.png.asset.json';
-import audioAsset from '@/assets/booking/audio-guestbook.jpeg.asset.json';
-import telephoneVideoAsset from '@/assets/booking/telephone-video-guestbook.jpeg.asset.json';
+import audioAsset from '@/assets/booking/audio-guestbook-wide.png.asset.json';
+import telephoneVideoAsset from '@/assets/booking/video-guestbook-wide.png.asset.json';
 import videoAlbumAsset from '@/assets/booking/video-album.jpeg.asset.json';
 const selfie = selfieAsset.url;
 export const videoAlbum = { id: 'video-album', name: 'Video Album', image: videoAlbumAsset.url, description: 'we put all your video recording in this physical album you keep forever!' };

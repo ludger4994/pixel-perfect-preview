@@ -29,7 +29,7 @@
 .package-category-heading h2 { font-size: 26px; line-height: 1.2; }
 .package-category-heading p { font-size: 13px; line-height: 1.6; max-width: 52ch; }
 .package-tile-grid { --tile-gap: 20px; display: flex; flex-wrap: wrap; justify-content: center; gap: 26px var(--tile-gap); }
-.package-tile { width: calc((100% - 3 * var(--tile-gap)) / 4); min-width: 0; }
+.package-tile { width: calc((100% - 2 * var(--tile-gap)) / 3); min-width: 0; }
 .pbl-packages .package-tile-open { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: center; cursor: pointer; border-radius: 10px; }
 .package-tile-open:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 4px; }
 .package-tile-photo { position: relative; display: block; aspect-ratio: 16/9; overflow: hidden; border-radius: 10px; border: 1px solid hsl(var(--border)); background: hsl(var(--card)); box-shadow: var(--packages-shadow); transition: border-color .25s, box-shadow .25s; }
@@ -43,11 +43,11 @@
 .package-signature .package-tile-photo { border-color: hsl(var(--primary)); }
 .package-tile.package-signature { width: 100%; margin-bottom: 10px; border: 1px solid hsl(var(--primary)); border-radius: 16px; overflow: hidden; background: hsl(var(--card)); box-shadow: var(--packages-shadow); }
 .pbl-packages .package-signature-open { display: grid; grid-template-columns: 1.1fr 1fr; align-items: stretch; text-align: left; border-radius: 16px; }
-.package-signature .package-tile-photo { aspect-ratio: auto; height: 580px; border: 0; border-right: 1px solid hsl(var(--border)); border-radius: 0; box-shadow: none; background: hsl(var(--background)); }
+.package-signature .package-tile-photo { aspect-ratio: auto; height: 460px; border: 0; border-right: 1px solid hsl(var(--border)); border-radius: 0; box-shadow: none; background: hsl(var(--background)); }
 .package-signature .package-tile-photo img,.package-signature .package-tile-open:hover .package-tile-photo img { object-fit: contain; transform: none; }
-.package-signature-info { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(28px,4vw,60px); }
+.package-signature-info { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(24px,3vw,40px); }
 .package-signature-label { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; border-bottom: 1px solid hsl(var(--primary)); padding-bottom: 10px; }
-.package-signature .package-tile-name { font-size: clamp(28px,3.4vw,44px); line-height: 1.15; text-align: left; padding: 0; margin-top: 24px; }
+.package-signature .package-tile-name { font-size: clamp(28px,3vw,38px); line-height: 1.15; text-align: left; padding: 0; margin-top: 20px; }
 .package-signature-description { font-size: 16px; line-height: 1.8; margin-top: 20px; }
 .package-signature-features { font-size: 12px; line-height: 1.9; margin-top: 18px; }
 .package-signature-cta { display: inline-flex; align-items: center; gap: 16px; margin-top: 30px; padding: 14px 0; border-bottom: 1px solid hsl(var(--primary)); font-size: 13px; }
@@ -99,15 +99,15 @@
 @media(max-width:1000px) { .pbl-packages .booking-desktop-nav { display: none; } .pbl-packages .booking-menu-button { display: inline-flex; } }
 @media(max-width:760px) {
   .pbl-packages .package-signature-open { grid-template-columns: 1fr; }
-  .package-signature .package-tile-photo { height: auto; aspect-ratio: 3/4; border-right: 0; border-bottom: 1px solid hsl(var(--border)); }
-  .package-signature-info { padding: 28px; }
+  .package-signature .package-tile-photo { height: 320px; aspect-ratio: auto; border-right: 0; border-bottom: 1px solid hsl(var(--border)); }
+  .package-signature-info { padding: 24px; }
   .package-signature .package-tile-name { font-size: 30px; margin-top: 18px; }
   .package-signature-description { font-size: 14px; margin-top: 14px; }
   .package-signature-cta { margin-top: 18px; }
   .package-tile-grid { --tile-gap: 12px; row-gap: 20px; }
   .package-tile { width: calc((100% - var(--tile-gap)) / 2); }
   .package-tile-name { font-size: 14px; margin-top: 8px; }
-  .package-tile-photo { border-radius: 8px; }
+  .package-tile-photo { aspect-ratio: 3/2; border-radius: 8px; }
   .package-tile-badge { top: 6px; left: 6px; font-size: 8px; padding: 3px 6px; }
   .package-tile-check { top: 6px; right: 6px; width: 20px; height: 20px; }
   .package-selection-inner { flex-wrap: wrap; gap: 10px; }

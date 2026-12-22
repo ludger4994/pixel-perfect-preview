@@ -18,7 +18,6 @@ const groups = [
 
 // Where each photo sits inside its 16:9 frame so the main subject stays visible. Photos are only cropped, never stretched.
 const photoPositions: Record<string, string> = {
-  'Lux Booth (DSLR Booth)': '30% center',
   'Photobooth Keychain Station': 'center 48%',
   'Telephone Audio Guest Book': 'center 22%',
   'Video Guest Book': 'center 40%',
@@ -29,7 +28,7 @@ const photoPositions: Record<string, string> = {
 };
 
 // Tall photos shown whole inside the landscape frame, over a soft blurred copy of the same photo.
-const fullPhotos = new Set(['Retro Photobooth — Standalone', 'Telephone Audio Guest Book', 'Video Guest Book']);
+const fullPhotos = new Set(['Lux Booth (DSLR Booth)', 'Retro Photobooth — Standalone', 'Telephone Audio Guest Book', 'Video Guest Book']);
 
 type Detail = { kind: 'service'; experience: Experience } | { kind: 'backdrop'; name: string; image: string; label: string };
 
@@ -40,7 +39,7 @@ function Tile({ name, image, selected, badge, eager, signature, description, onO
       <span className="package-signature-info"><span className="package-signature-label">Our Signature Experience</span><span className="package-tile-name">{name}</span><span className="package-signature-description">{description}</span><span className="package-signature-features">Custom photo keychains · Pearl & leather straps · Personalized charms</span><span className="package-signature-cta">Explore the experience <ArrowRight size={18} /></span></span>
     </button>
   </article>;
-  return <article className={`package-tile${selected ? ' is-selected' : ''}${signature ? ' package-signature' : ''}${name === 'Lux Booth (DSLR Booth)' ? ' package-lux' : ''}`}>
+  return <article className={`package-tile${selected ? ' is-selected' : ''}${signature ? ' package-signature' : ''}`}>
     <button type="button" className="package-tile-open" aria-label={`View ${name} details${selected ? ' (selected)' : ''}`} onClick={onOpen}>
       <span className="package-tile-photo">{image && fullPhotos.has(name) && <img className="package-tile-blur" src={image} alt="" aria-hidden="true" loading={eager ? 'eager' : 'lazy'} />}{image && <img className={fullPhotos.has(name) ? 'package-tile-full' : undefined} src={image} alt={name} loading={eager ? 'eager' : 'lazy'} style={{ objectPosition: photoPositions[name] || 'center' }} />}{badge && <span className="package-tile-badge">{badge}</span>}{selected && <span className="package-tile-check"><Check size={14} /></span>}</span>
       <span className="package-tile-name">{name}</span>
@@ -70,7 +69,7 @@ export default function PackagesPage() {
     <aside className="package-selection-bar" aria-label="Selected experiences"><div className="package-selection-inner"><div className="package-selection-summary" aria-live="polite"><span className="package-selection-count">{selected.length}</span><div><strong>{selected.length === 0 ? 'No experiences selected yet' : `${selected.length} ${selected.length === 1 ? 'experience' : 'experiences'} selected`}</strong><p>{selectedNames.length ? selectedNames.join(' · ') : 'Your celebration starts here.'}</p></div></div><Button asChild className="booking-primary package-continue"><Link to={bookingSelectionUrl(selected)}>Continue to Booking <ArrowRight size={16} /></Link></Button></div></aside>
     <Dialog open={detail !== null} onOpenChange={open => { if (!open) setDetail(null); }}>
       {detail && <DialogContent className="package-modal">
-        <div className={`package-modal-photo${service?.id === 'lux' ? ' package-modal-lux' : ''}`}><img src={service ? service.image : detail.kind === 'backdrop' ? detail.image : undefined} alt={service ? service.name : detail.kind === 'backdrop' ? detail.name : ''} /></div>
+        <div className="package-modal-photo"><img src={service ? service.image : detail.kind === 'backdrop' ? detail.image : undefined} alt={service ? service.name : detail.kind === 'backdrop' ? detail.name : ''} /></div>
         {service ? <div className="package-modal-body">
           <DialogTitle className="package-modal-title">{service.name}</DialogTitle>
           <DialogDescription className="package-modal-description">{service.description}</DialogDescription>

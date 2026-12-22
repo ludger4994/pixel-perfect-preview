@@ -18,6 +18,7 @@ const groups = [
 
 // Where each photo sits inside its 16:9 frame so the main subject stays visible. Photos are only cropped, never stretched.
 const photoPositions: Record<string, string> = {
+  'Lux Booth (DSLR Booth)': '30% center',
   'Photobooth Keychain Station': 'center 48%',
   'Telephone Audio Guest Book': 'center 22%',
   'Video Guest Book': 'center 40%',
@@ -69,7 +70,7 @@ export default function PackagesPage() {
     <aside className="package-selection-bar" aria-label="Selected experiences"><div className="package-selection-inner"><div className="package-selection-summary" aria-live="polite"><span className="package-selection-count">{selected.length}</span><div><strong>{selected.length === 0 ? 'No experiences selected yet' : `${selected.length} ${selected.length === 1 ? 'experience' : 'experiences'} selected`}</strong><p>{selectedNames.length ? selectedNames.join(' · ') : 'Your celebration starts here.'}</p></div></div><Button asChild className="booking-primary package-continue"><Link to={bookingSelectionUrl(selected)}>Continue to Booking <ArrowRight size={16} /></Link></Button></div></aside>
     <Dialog open={detail !== null} onOpenChange={open => { if (!open) setDetail(null); }}>
       {detail && <DialogContent className="package-modal">
-        <div className="package-modal-photo"><img src={service ? service.image : detail.kind === 'backdrop' ? detail.image : undefined} alt={service ? service.name : detail.kind === 'backdrop' ? detail.name : ''} /></div>
+        <div className={`package-modal-photo${service?.id === 'lux' ? ' package-modal-lux' : ''}`}><img src={service ? service.image : detail.kind === 'backdrop' ? detail.image : undefined} alt={service ? service.name : detail.kind === 'backdrop' ? detail.name : ''} /></div>
         {service ? <div className="package-modal-body">
           <DialogTitle className="package-modal-title">{service.name}</DialogTitle>
           <DialogDescription className="package-modal-description">{service.description}</DialogDescription>

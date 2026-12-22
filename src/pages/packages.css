@@ -38,7 +38,6 @@
 .package-tile-open:hover .package-tile-photo img { transform: scale(1.04); }
 .package-tile-photo img.package-tile-blur,.package-tile-open:hover .package-tile-photo img.package-tile-blur { filter: blur(14px) brightness(.92); transform: scale(1.3); }
 .package-tile-photo img.package-tile-full { object-fit: contain; }
-.package-lux .package-tile-photo { aspect-ratio: 4/5; }
 .package-lux .package-tile-photo img,.package-lux .package-tile-open:hover .package-tile-photo img { transform: none; object-position: 30% center; }
 .package-tile-name { display: block; margin-top: 12px; padding: 0 4px; font-family: var(--font-heading); font-size: 17px; line-height: 1.3; text-align: center; }
 .package-signature .package-tile-photo { border-color: hsl(var(--primary)); }

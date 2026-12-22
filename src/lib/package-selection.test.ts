@@ -2,6 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { bookingSelectionUrl, parseExperienceSelection } from './package-selection';
 
 describe('packages booking handoff', () => {
+  it('keeps the Drop-Off Booth selectable for booking', () => {
+    expect(bookingSelectionUrl(['drop-off'])).toBe('/booking?experiences=drop-off');
+    expect(parseExperienceSelection('?experiences=drop-off')).toEqual(['drop-off']);
+  });
   it('preselects the experience IDs supplied in the booking URL', () => {
     expect(parseExperienceSelection('?experiences=photo-keychain,lux')).toEqual(['photo-keychain', 'lux']);
   });

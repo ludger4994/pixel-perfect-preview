@@ -11,7 +11,7 @@ import './booking-form.css';
 import './packages.css';
 
 const groups = [
-  { number: '01', title: 'Photo Experiences', subtitle: 'The heart of the party. Every guest leaves with a memory.', ids: ['photo-keychain', 'selfie', 'lux', '360', 'retro'] },
+  { number: '01', title: 'Photo Experiences', subtitle: 'The heart of the party. Every guest leaves with a memory.', ids: ['photo-keychain', 'selfie', 'lux', '360', 'retro', 'drop-off'] },
   { number: '02', title: 'Special Effects', subtitle: 'Moments that make the whole room stop and watch.', ids: ['sparks', 'clouds'] },
   { number: '03', title: 'Audio & Video Guest Books', subtitle: 'Voices and wishes you can replay for years.', ids: ['telephone', 'video-guestbook'] },
 ];
@@ -27,7 +27,7 @@ const photoPositions: Record<string, string> = {
 
 type Detail = { kind: 'service'; experience: Experience } | { kind: 'backdrop'; name: string; image: string; label: string };
 
-function Tile({ name, image, selected, badge, eager, signature, description, onOpen }: { name: string; image?: string; selected?: boolean; badge?: string; eager?: boolean; signature?: boolean; description?: string; onOpen: () => void }) {
+function Tile({ name, image, selected, badge, eager, signature, description, price, onOpen }: { name: string; image?: string; selected?: boolean; badge?: string; eager?: boolean; signature?: boolean; description?: string; price?: number; onOpen: () => void }) {
   if (signature) return <article className={`package-tile package-signature${selected ? ' is-selected' : ''}`}>
     <button type="button" className="package-tile-open package-signature-open" aria-label={`View ${name} details${selected ? ' (selected)' : ''}`} onClick={onOpen}>
       <span className="package-tile-photo">{image && <img src={image} alt={name} loading="eager" />}{selected && <span className="package-tile-check"><Check size={18} /></span>}</span>
@@ -38,6 +38,7 @@ function Tile({ name, image, selected, badge, eager, signature, description, onO
     <button type="button" className="package-tile-open" aria-label={`View ${name} details${selected ? ' (selected)' : ''}`} onClick={onOpen}>
       <span className="package-tile-photo">{image && <img src={image} alt={name} loading={eager ? 'eager' : 'lazy'} style={{ objectPosition: photoPositions[name] || 'center' }} />}{badge && <span className="package-tile-badge">{badge}</span>}{selected && <span className="package-tile-check"><Check size={14} /></span>}</span>
       <span className="package-tile-name">{name}</span>
+      {price !== undefined && <span className="package-tile-offer"><strong>${price}</strong><span>{description}</span></span>}
     </button>
   </article>;
 }
@@ -57,7 +58,7 @@ export default function PackagesPage() {
     <SEOHead title="Photo Booth Experiences & Packages | Photo Booth Legends" description="Choose South Florida photo booths, keychain keepsakes, special effects, audio and video guest books, and beautiful backdrops for your custom event quote." canonical="https://photoboothlegend.com/packages" />
     <BookingNavigation />
     <section className="booking-intro package-intro"><span className="booking-eyebrow">PHOTO BOOTH LEGENDS · SOUTH FLORIDA</span><h1>Choose Your <em>Experiences</em></h1><p>From photo booths to unforgettable special effects, pick everything you'd love at your celebration. We'll send a custom quote.</p><div className="booking-intro-note"><span />Select one or more · personalize the details · receive a custom quote<span /></div></section>
-    <main className="packages-main" id="experiences">{groups.map(group => <section className="package-category" key={group.number}><CategoryHeading {...group} /><div className="package-tile-grid">{group.ids.map(id => { const experience = experiences.find(item => item.id === id); return experience ? <Tile key={id} name={experience.name} image={experience.image} description={experience.description} selected={selected.includes(id)} signature={id === 'photo-keychain'} badge={id === 'photo-keychain' ? 'Signature' : undefined} eager={group.number === '01'} onOpen={() => setDetail({ kind: 'service', experience })} /> : null; })}</div></section>)}
+    <main className="packages-main" id="experiences">{groups.map(group => <section className="package-category" key={group.number}><CategoryHeading {...group} /><div className="package-tile-grid">{group.ids.map(id => { const experience = experiences.find(item => item.id === id); return experience ? <Tile key={id} name={experience.name} image={experience.image} price={experience.price} description={experience.description} selected={selected.includes(id)} signature={id === 'photo-keychain'} badge={id === 'photo-keychain' ? 'Signature' : undefined} eager={group.number === '01'} onOpen={() => setDetail({ kind: 'service', experience })} /> : null; })}</div></section>)}
       <section className="package-category package-backdrop-collection"><CategoryHeading number="04" title="Backdrop Collection" subtitle="Pair your photo experience with a beautiful backdrop, or let us choose one for you." /><h3 className="package-backdrop-group">Standard Backdrops</h3><div className="package-tile-grid">{bookingBackdrops.map(backdrop => <Tile key={backdrop.name} name={backdrop.name} image={backdrop.image} onOpen={() => setDetail({ kind: 'backdrop', name: backdrop.name, image: backdrop.image, label: 'Standard Backdrop' })} />)}</div><div className="package-premium-heading"><h3 className="package-backdrop-group">Flower & Shimmer Walls</h3><span>Premium Backdrops</span></div><div className="package-tile-grid">{premiumBackdrops.map(backdrop => <Tile key={backdrop.name} name={backdrop.name} image={backdrop.image} badge="Premium" onOpen={() => setDetail({ kind: 'backdrop', name: backdrop.name, image: backdrop.image, label: `Premium Backdrop · ${backdrop.group}` })} />)}</div></section>
       <div className="booking-assistance"><span>Something special in mind?</span><a href="tel:9545485809">Let's talk <ArrowRight size={14} /> 954-548-5809</a></div>
     </main>
@@ -68,9 +69,10 @@ export default function PackagesPage() {
         {service ? <div className="package-modal-body">
           <DialogTitle className="package-modal-title">{service.name}</DialogTitle>
           <DialogDescription className="package-modal-description">{service.description}</DialogDescription>
-          <span className="package-detail-label">You'll personalize</span>
+          {service.price !== undefined && <p className="package-offer-price">${service.price}</p>}
+          {service.questions.length > 0 && <span className="package-detail-label">You'll personalize</span>}
           <div className="package-chips">{personalizationChips(service).map(chip => <span key={chip}>{chip}</span>)}</div>
-          <p className="package-addons"><strong>Add-ons</strong> {compatibleAddons([service.id]).map(addon => addon.name).join(' · ')}</p>
+          {compatibleAddons([service.id]).length > 0 && <p className="package-addons"><strong>Add-ons</strong> {compatibleAddons([service.id]).map(addon => addon.name).join(' · ')}</p>}
           <Button type="button" variant={serviceSelected ? 'default' : 'outline'} aria-label={`${serviceSelected ? 'Deselect' : 'Select'} ${service.name}`} aria-pressed={serviceSelected} className={`package-select${serviceSelected ? ' is-selected' : ''}`} onClick={() => { toggle(service.id); setDetail(null); }}>{serviceSelected ? <>Selected · Tap to Remove <Check size={16} /></> : <>Select Experience <Plus size={16} /></>}</Button>
         </div> : detail.kind === 'backdrop' && <div className="package-modal-body">
           <span className="package-detail-label">{detail.label}</span>

@@ -29,7 +29,7 @@ const photoPositions: Record<string, string> = {
 };
 
 // Tall photos shown whole inside the landscape frame, over a soft blurred copy of the same photo.
-const fullPhotos = new Set(['Retro Photobooth — Standalone']);
+const fullPhotos = new Set(['Retro Photobooth — Standalone', 'Telephone Audio Guest Book', 'Video Guest Book']);
 
 type Detail = { kind: 'service'; experience: Experience } | { kind: 'backdrop'; name: string; image: string; label: string };
 

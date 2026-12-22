@@ -6,7 +6,7 @@ import telephoneVideoAsset from '@/assets/booking/telephone-video-guestbook.jpeg
 import videoAlbumAsset from '@/assets/booking/video-album.jpeg.asset.json';
 const selfie = selfieAsset.url;
 export const videoAlbum = { id: 'video-album', name: 'Video Album', image: videoAlbumAsset.url, description: 'we put all your video recording in this physical album you keep forever!' };
-import luxAsset from '@/assets/lux-booth-wedding.png.asset.json';
+import luxAsset from '@/assets/lux-booth-wedding-wide.png.asset.json';
 const lux = luxAsset.url;
 import booth360Asset from '@/assets/360-booth-main.jpg.asset.json';
 const booth360 = booth360Asset.url;

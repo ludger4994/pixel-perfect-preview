@@ -18,6 +18,7 @@ const groups = [
 
 // Where each photo sits inside its 16:9 frame so the main subject stays visible. Photos are only cropped, never stretched.
 const photoPositions: Record<string, string> = {
+  'Photobooth Keychain Station': 'center 48%',
   'Telephone Audio Guest Book': 'center 22%',
   'Video Guest Book': 'center 40%',
   'Jewel Tone Flower Wall': 'center 18%',
@@ -27,12 +28,12 @@ const photoPositions: Record<string, string> = {
 };
 
 // Tall photos shown whole inside the landscape frame, over a soft blurred copy of the same photo.
-const fullPhotos = new Set(['Photobooth Keychain Station', 'Retro Photobooth — Standalone']);
+const fullPhotos = new Set(['Retro Photobooth — Standalone']);
 
 type Detail = { kind: 'service'; experience: Experience } | { kind: 'backdrop'; name: string; image: string; label: string };
 
 function Tile({ name, image, selected, badge, eager, signature, onOpen }: { name: string; image?: string; selected?: boolean; badge?: string; eager?: boolean; signature?: boolean; onOpen: () => void }) {
-  return <article className={`package-tile${selected ? ' is-selected' : ''}${signature ? ' package-signature' : ''}`}>
+  return <article className={`package-tile${selected ? ' is-selected' : ''}${signature ? ' package-signature' : ''}${name === 'Lux Booth (DSLR Booth)' ? ' package-lux' : ''}`}>
     <button type="button" className="package-tile-open" aria-label={`View ${name} details${selected ? ' (selected)' : ''}`} onClick={onOpen}>
       <span className="package-tile-photo">{image && fullPhotos.has(name) && <img className="package-tile-blur" src={image} alt="" aria-hidden="true" loading={eager ? 'eager' : 'lazy'} />}{image && <img className={fullPhotos.has(name) ? 'package-tile-full' : undefined} src={image} alt={name} loading={eager ? 'eager' : 'lazy'} style={{ objectPosition: photoPositions[name] || 'center' }} />}{badge && <span className="package-tile-badge">{badge}</span>}{selected && <span className="package-tile-check"><Check size={14} /></span>}</span>
       <span className="package-tile-name">{name}</span>

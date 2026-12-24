@@ -100,14 +100,14 @@
 .keychain-live-preview { position:relative; border-radius:30px; background:hsl(var(--reference-preview)); min-height:620px; display:flex; flex-direction:column; align-items:center; padding:28px 24px; }
 .keychain-preview-top { width:100%; display:flex; align-items:center; justify-content:space-between; gap:10px; }
 .keychain-preview-top .reference-light { min-height:40px; font-size:13px; padding:8px 16px; }
-.keychain-object { display:flex; flex-direction:column; align-items:center; margin-top:36px; }
-.keychain-ring { width:64px; height:64px; border-radius:50%; border:6px solid hsl(var(--reference-metal)); box-shadow:var(--reference-ring-shadow); }
-.keychain-wristlet { margin-top:-10px; width:150px; height:70px; border-radius:0 0 75px 75px; border:2px dashed hsl(var(--reference-ink) / .35); border-top:none; display:flex; align-items:flex-end; justify-content:center; padding-bottom:10px; font-size:10px; text-transform:uppercase; }
-.keychain-wristlet[class*=wristlet-] { border-style:solid; border-width:6px; }
-.keychain-connector { display:block; width:2px; height:22px; background:hsl(var(--reference-metal)); }
-.keychain-photo-frame { width:220px; height:290px; border-radius:26px; padding:12px; background:hsl(var(--reference-white) / .75); border:1px solid hsl(var(--reference-white)); box-shadow:var(--reference-object-shadow); }
-.keychain-photo-frame img { width:100%; height:100%; object-fit:cover; border-radius:18px; }
-.keychain-empty-photo { width:100%; height:100%; border-radius:18px; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:14px; background:hsl(var(--reference-background)); color:hsl(var(--reference-muted)); font-size:12px; }
+.keychain-object { display:flex; flex-direction:column; align-items:center; margin-top:24px; }
+.keychain-strap-visual { width:160px; height:240px; overflow:visible; filter:drop-shadow(2px 5px 3px hsl(var(--reference-ink) / .12)); flex-shrink:0; }
+.strap-1 { color:hsl(var(--reference-rose)); }.strap-2 { color:hsl(var(--keychain-burgundy)); }.strap-3 { color:hsl(var(--keychain-brown)); }.strap-4 { color:hsl(var(--keychain-ivory)); }.strap-5 { color:hsl(var(--keychain-gold)); }.strap-6 { color:hsl(var(--reference-ink)); }
+.keychain-ring { margin-top:-9px; width:49px; height:49px; border-radius:50%; border:3px solid hsl(var(--reference-metal)); box-shadow:inset 0 0 0 1px hsl(var(--reference-white)), var(--reference-ring-shadow); }
+.keychain-connector { display:block; width:7px; height:22px; border:2px solid hsl(var(--reference-metal)); border-radius:6px; margin-top:-3px; position:relative; z-index:1; }
+.keychain-photo-frame { margin-top:-4px; width:180px; height:180px; border-radius:50%; padding:10px; background:hsl(var(--reference-white) / .55); border:2px solid hsl(var(--reference-metal)); box-shadow:inset 0 0 0 3px hsl(var(--reference-white)), var(--reference-object-shadow); }
+.keychain-photo-frame img { width:100%; height:100%; object-fit:cover; border-radius:50%; }
+.keychain-empty-photo { width:100%; height:100%; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:14px; background:hsl(var(--reference-background)); color:hsl(var(--reference-muted)); font-size:12px; }
 .keychain-empty-photo strong { text-transform:uppercase; font-size:11px; }
 .keychain-hanging-charms { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; min-height:58px; margin:14px 0 24px; max-width:280px; }
 .keychain-hanging-charms > div { display:flex; flex-direction:column; align-items:center; }
@@ -131,8 +131,8 @@
 .keychain-page .keychain-option { position:relative; height:auto; aspect-ratio:1; display:flex; flex-direction:column; padding:8px; border-radius:18px; gap:8px; background:hsl(var(--reference-background)); border:1px solid hsl(var(--reference-ink) / .12); color:hsl(var(--reference-muted)); font-size:12px; }
 .keychain-page .keychain-option.is-selected { border:2px solid hsl(var(--reference-ink)); box-shadow:var(--reference-selected-shadow); color:hsl(var(--reference-ink)); }
 .keychain-option-check { position:absolute; top:7px; right:7px; }
-.keychain-wristlet-sample { width:38px; height:46px; border:5px solid hsl(var(--reference-metal)); border-radius:20px; }
-.wristlet-0 { border-color:hsl(var(--reference-metal)); }.wristlet-1 { border-color:hsl(var(--reference-ink)); }.wristlet-2 { border-color:hsl(var(--reference-rose)); }.wristlet-3 { border-color:hsl(var(--reference-gold)); }.wristlet-4 { border-color:hsl(var(--reference-sage)); }.wristlet-5 { border-color:hsl(var(--reference-pearl)); }
+.keychain-wristlet-options .keychain-option { aspect-ratio:auto; min-height:126px; font-size:11px; text-align:center; white-space:normal; }
+.keychain-wristlet-options .keychain-strap-visual { width:48px; height:72px; }
 .keychain-page .keychain-book { min-height:62px; font-size:15px; width:100%; }
 .keychain-content-section { padding-top:140px; scroll-margin-top:100px; }
 .keychain-section-heading { text-align:center; margin-bottom:48px; }

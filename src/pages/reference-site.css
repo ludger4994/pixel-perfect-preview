@@ -103,6 +103,8 @@
 .keychain-object { display:flex; flex-direction:column; align-items:center; margin-top:24px; }
 .keychain-real-strap { height:240px; width:68px; object-fit:contain; filter:drop-shadow(2px 5px 3px hsl(var(--reference-ink) / .12)); }
 .keychain-real-strap.is-pearl { width:160px; }
+.keychain-real-strap.is-leather, .keychain-strap-choice.is-leather { transform:rotate(180deg); }
+.keychain-ring.is-leather { border-color:hsl(var(--reference-gold)); margin-top:-5px; }
 .keychain-real-charm { width:76px; height:106px; object-fit:contain; filter:drop-shadow(1px 3px 2px hsl(var(--reference-ink) / .12)); }
 .keychain-custom-notice { margin:0 0 18px!important; padding:18px; border:1px solid hsl(var(--reference-gold) / .5); border-left:4px solid hsl(var(--reference-gold)); border-radius:12px; color:hsl(var(--reference-ink)); background:hsl(var(--reference-preview)); font-size:15px; line-height:1.6; }
 .keychain-custom-notice strong { display:block; font-weight:600; }

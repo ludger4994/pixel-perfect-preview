@@ -36,7 +36,7 @@ function Tile({ name, image, selected, badge, eager, signature, description, pri
   </article>;
   return <article className={`package-tile${selected ? ' is-selected' : ''}${signature ? ' package-signature' : ''}`}>
     <button type="button" className="package-tile-open" aria-label={`View ${name} details${selected ? ' (selected)' : ''}`} onClick={onOpen}>
-      <span className="package-tile-photo">{image && <img src={image} alt={name} loading={eager ? 'eager' : 'lazy'} style={{ objectPosition: photoPositions[name] || 'center', ...(name === 'Open Air Booth' ? { objectFit: 'contain' as const } : {}) }} />}{badge && <span className="package-tile-badge">{badge}</span>}{selected && <span className="package-tile-check"><Check size={14} /></span>}</span>
+      <span className="package-tile-photo">{image && <img src={image} alt={name} loading={eager ? 'eager' : 'lazy'} style={{ objectPosition: photoPositions[name] || 'center' }} />}{badge && <span className="package-tile-badge">{badge}</span>}{selected && <span className="package-tile-check"><Check size={14} /></span>}</span>
       <span className="package-tile-name">{name}</span>
       {price !== undefined && <span className="package-tile-offer"><strong>${price}</strong><span>{description}</span></span>}
     </button>
